@@ -29,6 +29,24 @@ jobs:
       python_cmd: python
       timeout_minutes: 420
 
+  build-windows-arm64:
+    uses: ./.github/workflows/_build-platform.yml
+    with:
+      platform_id: windows-arm64
+      runner: windows-11-arm
+      target_triple: aarch64-pc-windows-msvc
+      cmake_preset: windows-arm64
+      emsdk_host: win
+      emsdk_archive: wasm-binaries.zip
+      artifact_format: zip
+      upload_artifact: true
+      use_docker: false
+      needs_msvc: true
+      enable_cross_os_llvm_cache: true
+      install_linux_deps: false
+      python_cmd: python
+      timeout_minutes: 420
+
   build-linux-x86_64:
     uses: ./.github/workflows/_build-platform.yml
     with:

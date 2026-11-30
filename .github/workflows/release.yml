@@ -175,6 +175,31 @@ jobs:
       llvm_fork_ref_override: ${{ needs.resolve.outputs.llvm_fork_ref }}
       patches_dir: ${{ needs.resolve.outputs.patches_dir }}
 
+  build-windows-arm64:
+    if: ${{ needs.resolve.outputs.rebuild == 'true' }}
+    needs: [resolve]
+    uses: ./.github/workflows/_build-platform.yml
+    with:
+      platform_id: windows-arm64
+      runner: windows-11-arm
+      target_triple: aarch64-pc-windows-msvc
+      cmake_preset: windows-arm64
+      emsdk_host: win
+      emsdk_archive: wasm-binaries.zip
+      artifact_format: zip
+      upload_artifact: true
+      use_docker: false
+      needs_msvc: true
+      enable_cross_os_llvm_cache: true
+      install_linux_deps: false
+      python_cmd: python
+      timeout_minutes: 420
+      artifact_version: ${{ needs.resolve.outputs.version }}
+      llvm_version_override: ${{ needs.resolve.outputs.llvm_version }}
+      llvm_fork_repo_override: ${{ needs.resolve.outputs.llvm_fork_repo }}
+      llvm_fork_ref_override: ${{ needs.resolve.outputs.llvm_fork_ref }}
+      patches_dir: ${{ needs.resolve.outputs.patches_dir }}
+
   build-linux-x86_64:
     if: ${{ needs.resolve.outputs.rebuild == 'true' }}
     needs: [resolve]
@@ -280,6 +305,7 @@ jobs:
     needs:
       - resolve
       - build-windows-x86_64
+      - build-windows-arm64
       - build-linux-x86_64
       - build-linux-arm64
       - build-macos-x86_64
@@ -301,6 +327,14 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: flang+llvm-${{ needs.resolve.outputs.version }}-x86_64-pc-windows-msvc
+          path: artifacts
+          run-id: ${{ needs.resolve.outputs.source_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Download Windows arm64 artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: flang+llvm-${{ needs.resolve.outputs.version }}-aarch64-pc-windows-msvc
           path: artifacts
           run-id: ${{ needs.resolve.outputs.source_run_id }}
           github-token: ${{ github.token }}
@@ -361,6 +395,7 @@ jobs:
           prerelease: false
           files: |
             artifacts/flang+llvm-${{ needs.resolve.outputs.version }}-x86_64-pc-windows-msvc.zip
+            artifacts/flang+llvm-${{ needs.resolve.outputs.version }}-aarch64-pc-windows-msvc.zip
             artifacts/flang+llvm-${{ needs.resolve.outputs.version }}-x86_64-unknown-linux-gnu.tar.gz
             artifacts/flang+llvm-${{ needs.resolve.outputs.version }}-aarch64-unknown-linux-gnu.tar.gz
             artifacts/flang+llvm-${{ needs.resolve.outputs.version }}-x86_64-apple-darwin.tar.gz

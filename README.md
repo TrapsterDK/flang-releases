@@ -11,6 +11,7 @@
 | x86_64-apple-darwin       | macOS x86_64   |
 | arm64-apple-darwin        | macOS ARM64    |
 | x86_64-pc-windows-msvc    | Windows x86_64 |
+| aarch64-pc-windows-msvc   | Windows ARM64  |
 
 Linux builds are compiled on Alpine (musl libc), producing portable binaries that work on any Linux distribution regardless of glibc version.
 
@@ -95,7 +96,7 @@ Fortran remains widely used in numerical computing, scientific simulation, and o
 ### CI Topology
 
 - `ci-pr.yml`: lightweight PR validation (Linux x86_64, preset `linux-x86_64`, wasm32 e2e)
-- `ci-full.yml`: full 5-platform builds (scheduled Tue/Fri 01:00 UTC + manual)
+- `ci-full.yml`: full 6-platform builds (scheduled Tue/Fri 01:00 UTC + manual)
 - `release.yml`: release-only workflow, consumes artifacts from `ci-full` run or rebuilds
 
 `release.yml` workflow_dispatch inputs:

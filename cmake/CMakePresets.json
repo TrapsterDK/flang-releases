@@ -220,6 +220,14 @@
       }
     },
     {
+      "name": "windows-arm64",
+      "displayName": "Windows ARM64 (MSVC)",
+      "inherits": "windows-x86_64",
+      "cacheVariables": {
+        "LLVM_DEFAULT_TARGET_TRIPLE": "aarch64-pc-windows-msvc"
+      }
+    },
+    {
       "name": "linux-x86_64",
       "displayName": "Linux x86_64 (GNU)",
       "inherits": "base",
